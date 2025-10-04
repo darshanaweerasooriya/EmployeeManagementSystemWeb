@@ -31,6 +31,7 @@ namespace employeeManagementSystemWeb.Repositories
             }
         }
 
+        // Add a new holiday
         public void Add(Holiday holiday)
         {
             using (var db = new employeeDBEntities1())
@@ -40,6 +41,7 @@ namespace employeeManagementSystemWeb.Repositories
             }
         }
 
+        // Delete a holiday by ID
         public void Delete(int id)
         {
             using (var db = new employeeDBEntities1())

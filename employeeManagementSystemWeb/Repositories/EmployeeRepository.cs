@@ -7,7 +7,7 @@ using System.Web;
 
 namespace employeeManagementSystemWeb.Repositories
 {
-    // Uses EF-generated context: employeeDBEntities
+    // Repository class for Employee entity
     public class EmployeeRepository : IEmployeeRepository
     {
         public IEnumerable<Employee> GetAll()

@@ -1,0 +1,37 @@
+﻿@model IEnumerable<employeeManagementSystemWeb.Models.Employee>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Employee List";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Employees</h2>
+    <a href="/Employee/Create" class="btn btn-success">+ Add New Employee</a>
+</div>
+
+<table class="table table-hover shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Position</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Id</td>
+                <td>@e.Name</td>
+                <td>@e.Email</td>
+                <td>@e.JobPosition</td>
+                <td>
+                    <a href="/Employee/Edit/@e.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="/Employee/Delete/@e.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

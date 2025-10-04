@@ -1,0 +1,30 @@
+﻿@model employeeManagementSystemWeb.Models.Employee
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Add Employee";
+}
+
+<div class="card shadow p-4">
+    <h3 class="mb-4">Add New Employee</h3>
+    @using (Html.BeginForm())
+    {
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Name)
+            @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "Employee name" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Email)
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Email" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.JobPosition)
+            @Html.TextBoxFor(m => m.JobPosition, new { @class = "form-control", placeholder = "Position" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Password)  <!-- new password field -->
+            @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Password" })
+        </div>
+        <button class="btn btn-success">Save</button>
+        <a href="/Employee" class="btn btn-secondary">Cancel</a>
+    }
+</div>

@@ -1,0 +1,14 @@
+﻿@model employeeManagementSystemWeb.Models.WorkingDaysResult
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Result";
+}
+
+<div class="card shadow p-4 text-center">
+    <h3 class="mb-3">Working Days Result</h3>
+    <p><strong>Start Date:</strong> @Model.StartDate.ToShortDateString()</p>
+    <p><strong>End Date:</strong> @Model.EndDate.ToShortDateString()</p>
+    <h4 class="text-success mt-3">Total Working Days: <strong>@Model.TotalDays</strong></h4>
+
+    <a href="/Calculator" class="btn btn-secondary mt-3">Back</a>
+</div>

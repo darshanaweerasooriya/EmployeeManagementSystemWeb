@@ -18,6 +18,7 @@ namespace employeeManagementSystemWeb.Controllers
             var list = _service.GetAll();
             return View(list);
         }
+        // GET: /Holiday/Create
 
         public ActionResult Create() => View();
 

@@ -1,0 +1,41 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Calculate Working Days";
+}
+
+<div class="container mt-4">
+    <h2>Calculate Working Days</h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <form method="post" id="workingDaysForm" action="@Url.Action("Calculate", "WorkingDays")">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label>Start Date</label>
+            <input type="date" class="form-control" name="startDate" required />
+        </div>
+        <div class="mb-3">
+            <label>End Date</label>
+            <input type="date" class="form-control" name="endDate" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Calculate</button>
+    </form>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $("#workingDaysForm").submit(function () {
+                var start = new Date($("input[name='startDate']").val());
+                var end = new Date($("input[name='endDate']").val());
+                if (end < start) {
+                    alert("End date must be after start date.");
+                    return false;
+                }
+            });
+        });
+    </script>
+}
