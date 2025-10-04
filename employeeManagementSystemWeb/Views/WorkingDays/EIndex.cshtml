@@ -1,0 +1,22 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Working Days Calculator";
+}
+
+<div class="card shadow p-4">
+    <h3 class="mb-4">Calculate Working Days</h3>
+    @using (Html.BeginForm("Calculate", "Calculator", FormMethod.Post))
+    {
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label>Start Date</label>
+                <input type="date" name="startDate" class="form-control" required />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>End Date</label>
+                <input type="date" name="endDate" class="form-control" required />
+            </div>
+        </div>
+        <button class="btn btn-primary">Calculate</button>
+    }
+</div>

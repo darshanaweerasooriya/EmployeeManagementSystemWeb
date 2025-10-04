@@ -39,6 +39,7 @@ namespace employeeManagementSystemWeb.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
+        // POST: /Employee/Edit/5
         public ActionResult Edit(Employee model)
         {
             if (!ModelState.IsValid) return View(model);

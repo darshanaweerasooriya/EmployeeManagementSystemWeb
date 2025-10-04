@@ -12,7 +12,7 @@ namespace employeeManagementSystemWeb.Service
     {
         private readonly IEmployeeRepository _repo;
 
-        // You can replace this with DI later. For now constructor creates repo.
+        // Constructor injection of repository
         public EmployeeService()
         {
             _repo = new EmployeeRepository();

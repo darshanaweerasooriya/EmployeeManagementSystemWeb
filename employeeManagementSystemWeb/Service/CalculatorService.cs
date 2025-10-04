@@ -1,4 +1,5 @@
-﻿using employeeManagementSystemWeb.Models;
+﻿using employeeManagementSystemWeb.Controllers;
+using employeeManagementSystemWeb.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,7 +17,7 @@ namespace employeeManagementSystemWeb.Service
         {
             _holidayService = new HolidayService();
 
-            // assign delegate to default implementation (can be swapped)
+            // assign delegate to default implementation 
             _calculatorDelegate = DefaultCalculate;
         }
 
@@ -29,11 +30,11 @@ namespace employeeManagementSystemWeb.Service
         // default implementation
         private WorkingDaysResult DefaultCalculate(DateTime startDate, DateTime endDate)
         {
-            if (startDate > endDate) throw new ArgumentException("Start date cannot be after end date.");
-            if (startDate.DayOfWeek == DayOfWeek.Saturday || startDate.DayOfWeek == DayOfWeek.Sunday)
+            if (startDate > endDate) throw new ArgumentException("Start date cannot be after end date."); // Checking start date and end date 
+            if (startDate.DayOfWeek == DayOfWeek.Saturday || startDate.DayOfWeek == DayOfWeek.Sunday) // Checking sunday and satureday
                 throw new ArgumentException("Start date must be a weekday (not Saturday or Sunday).");
 
-            // use holiday service (cached inside if you want)
+            // use holiday service 
             var holidays = _holidayService.GetHolidayDatesBetween(startDate, endDate).Select(d => d.Date).ToHashSet();
 
             int totalDays = (endDate.Date - startDate.Date).Days + 1;
@@ -43,6 +44,7 @@ namespace employeeManagementSystemWeb.Service
 
             for (var d = startDate.Date; d <= endDate.Date; d = d.AddDays(1))
             {
+                //Condition to check weekends and holidays
                 if (d.DayOfWeek == DayOfWeek.Saturday || d.DayOfWeek == DayOfWeek.Sunday)
                 {
                     excludedWeekends++;
@@ -57,6 +59,8 @@ namespace employeeManagementSystemWeb.Service
 
                 workingDays++;
             }
+            // Prepare result
+            
 
             return new WorkingDaysResult
             {

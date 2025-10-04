@@ -1,0 +1,29 @@
+﻿@model IEnumerable<employeeManagementSystemWeb.Models.Holiday>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Holidays";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Public Holidays</h2>
+    <a href="/Holiday/Create" class="btn btn-success">+ Add Holiday</a>
+</div>
+
+<table class="table table-hover shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Date</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var h in Model)
+        {
+            <tr>
+                <td>@(h.HolidayDate.HasValue ? h.HolidayDate.Value.ToShortDateString() : "N/A")</td>
+                <td>@h.Description</td>
+            </tr>
+
+        }
+    </tbody>
+</table>

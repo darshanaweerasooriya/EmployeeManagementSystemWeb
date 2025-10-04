@@ -1,0 +1,29 @@
+﻿@model employeeManagementSystemWeb.Models.Employee
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Edit Employee";
+}
+
+<div class="card shadow p-4">
+    <h3 class="mb-4">Edit Employee</h3>
+    @using (Html.BeginForm())
+    {
+        @Html.HiddenFor(m => m.Id)
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Name)
+            @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Email)
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.JobPosition)
+            @Html.TextBoxFor(m => m.JobPosition, new { @class = "form-control" })
+        </div>
+
+        <button class="btn btn-primary">Update</button>
+        <a href="/Employee" class="btn btn-secondary">Cancel</a>
+    }
+</div>
